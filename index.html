@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Балжанның Беташары — Шақыру</title>
+    <!-- Роскошный көрініс үшін стильдер мен қаріптер -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        .font-wedding-title { font-family: 'Great Vibes', cursive; }
+        .font-wedding-text { font-family: 'Montserrat', sans-serif; }
+        
+        /* Плавные анимации */
+        .fade-out {
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            pointer-events: none;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        .pulse-btn { animation: pulse-slow 2s infinite; }
+
+        /* Жай түсетін гүлдер стилі (бүкіл сайт бойынша) */
+        .petal {
+            position: fixed;
+            top: -20px;
+            pointer-events: none;
+            z-index: 100; /* Гүлдер интрода да көрінуі үшін */
+            font-size: 14px;
+            user-select: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.35; /* Өте нәзік көрінуі үшін */
+            }
+            90% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#fdfbf7] font-wedding-text text-[#4a4a4a] overflow-x-hidden m-0 p-0 selection:bg-[#d4af37] selection:text-white">
+
+    <!-- ФОНОВАЯ МУЗЫКА (Бұл жерге беташар немесе домбыра әуенінің сілтемесін қойыңыз) -->
+    <audio id="bg-music" loop>
+        <source src="Роза Әлқожа - Ақ келінге арнау.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. ЭКРАН-ЗАСТАВКА (ИНТРО) -->
+    <div id="intro-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#1a1a1a] to-[#2c2c2c] text-white p-6 text-center transition-all duration-1000">
+        <!-- Декоративная виньетка -->
+        <div class="border border-[#d4af37]/30 w-full max-w-md h-[80vh] flex flex-col items-center justify-center p-4 relative rounded-xl">
+            <div class="absolute top-4 text-[#d4af37] text-xl">✦</div>
+            
+            <!-- МӘТІН ӨЗГЕРТІЛДІ: КЕЛІН ТҮСІРУ ЖӘНЕ БЕТАШАР -->
+            <h2 class="text-sm tracking-[0.3em] text-[#d4af37] uppercase mb-4">Келін түсіру және Беташар</h2>
+            <h1 class="font-wedding-title text-6xl md:text-7xl text-[#e6c687] my-6">Balzhan</h1>
+            <p class="text-xs tracking-[0.2em] text-gray-300 max-w-xs mb-12">Әулетіміздің жаңа түскен келінінің бетін ашу салтанатына шақырамыз</p>
+            
+            <!-- Кнопка открытия и запуска музыки -->
+            <button onclick="openInvitation()" class="pulse-btn cursor-pointer bg-gradient-to-r from-[#d4af37] to-[#aa841b] text-white px-8 py-3.5 rounded-full text-sm font-medium tracking-[0.15em] uppercase shadow-lg shadow-black/40 hover:brightness-110 active:scale-95 transition-all">
+                Шақыруды ашу
+            </button>
+            
+            <div class="absolute bottom-4 text-[#d4af37] text-xl">✦</div>
+        </div>
+    </div>
+
+
+    <!-- 2. ОСНОВНОЙ САЙТ (Изначально скрыт плавным появлением) -->
+    <div id="main-site" class="opacity-0 transition-opacity duration-1000 min-h-screen flex flex-col items-center justify-start pb-20">
+        
+        <!-- Верхний декоративный блок -->
+        <header class="w-full max-w-xl text-center pt-16 px-6">
+            <span class="text-[#b89347] tracking-[0.25em] text-xs font-semibold uppercase">Келін түсіру және Беташар</span>
+            <h1 class="font-wedding-title text-7xl text-[#aa841b] mt-4 mb-2">Балжан</h1>
+            <div class="w-16 h-[1px] bg-[#d4af37] mx-auto my-6"></div>
+        </header>
+
+        <!-- Главный баннер/карточка -->
+        <main class="w-full max-w-md px-4">
+            <div class="bg-white rounded-2xl shadow-xl shadow-stone-200/50 p-8 border border-stone-100 text-center space-y-8 relative overflow-hidden">
+                <!-- Нежный фоновый элемент -->
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-[#fbf7ee] rounded-full blur-2xl"></div>
+                
+                <!-- Пригласительный текст -->
+                <div class="space-y-4 relative z-10">
+                    <p class="text-xs uppercase tracking-[0.2em] text-stone-400">Құрметті ағайын-туыс, бауырлар, дос-жарандар!</p>
+                    <p class="text-sm leading-relaxed text-stone-600">
+                        Әулетімізге жаңа түскен келініміз <b>Балжанның</b> бетін ашу (Беташар) салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!
+                    </p>
+                </div>
+
+                <hr class="border-stone-100">
+
+                <!-- ДАТА И ВРЕМЯ -->
+                <div class="space-y-3">
+                    <h3 class="text-xs uppercase tracking-[0.2em] text-[#b89347] font-semibold">Күн мен уақыты</h3>
+                    <div class="flex items-center justify-center space-x-4 text-stone-800">
+                        <div class="text-right">
+                            <span class="block text-2xl font-light">1</span>
+                            <span class="text-xs uppercase tracking-wider text-stone-400">Тамыз</span>
+                        </div>
+                        <div class="w-[1px] h-10 bg-stone-300"></div>
+                        <div class="text-left">
+                            <span class="block text-2xl font-light">18:00</span>
+                            <span class="text-xs uppercase tracking-wider text-stone-400">Сенбі</span>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-stone-400 mt-2">Жиналып, қауышатын сәт</p>
+                </div>
+
+                <hr class="border-stone-100">
+
+                <!-- МЕСТО ПРОВЕДЕНИЯ (Карта батырмасы жойылды) -->
+                <div class="space-y-3">
+                    <h3 class="text-xs uppercase tracking-[0.2em] text-[#b89347] font-semibold">Мекен-жайы</h3>
+                    <p class="text-base font-medium text-stone-800">Бақбақты ауылы</p>
+                    <p class="text-xs text-stone-500 max-w-xs mx-auto">Токаш Бокина көшесі, 46</p>
+                </div>
+            </div>
+
+            <!-- Свадебный футер / пожелание -->
+            <div class="text-center mt-12 space-y-2">
+                <p class="font-wedding-title text-3xl text-[#b89347]">Беташар Салтанаты</p>
+                <p class="text-[10px] uppercase tracking-[0.3em] text-stone-400">Сіздерді асыға күтеміз!</p>
+            </div>
+        </main>
+        
+    </div>
+
+    <!-- СКРИПТ УПРАВЛЕНИЯ ЭКРАНАМИ, МУЗЫКОЙ И ЭФФЕКТОМ ЦВЕТОВ -->
+    <script>
+        // Сайт ашыла салысымен гүл жапырақтарының түсуін іске қосамыз (интрода да көрініп тұруы үшін)
+        window.onload = function() {
+            startPetalsFall();
+        };
+
+        function openInvitation() {
+            const intro = document.getElementById('intro-screen');
+            const main = document.getElementById('main-site');
+            const music = document.getElementById('bg-music');
+
+            // Запуск музыки
+            if (music) {
+                music.play().catch(error => {
+                    console.log("Автовоспроизведение заблокировано системой браузера:", error);
+                });
+            }
+
+            // Плавное исчезновение интро-экрана
+            intro.classList.add('fade-out');
+
+            // Показ основного контента
+            setTimeout(() => {
+                intro.style.display = 'none';
+                main.classList.remove('opacity-0');
+                main.classList.add('opacity-100');
+            }, 1000);
+        }
+
+        // Нәзік гүл жапырақтарының түсу функциясы
+        function startPetalsFall() {
+            const petalSymbols = ['🌸', '✿', '❀', '💮'];
+            
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                
+                // Кездейсоқ гүл символын таңдау
+                petal.innerHTML = petalSymbols[Math.floor(Math.random() * petalSymbols.length)];
+                
+                // Экранның кез келген тұсынан түсуі үшін
+                petal.style.left = Math.random() * 100 + 'vw';
+                
+                // Көлемі мен түсу жылдамдығы әртүрлі болуы үшін
+                const size = Math.random() * 8 + 10; // 10px пен 18px арасы
+                petal.style.fontSize = size + 'px';
+                
+                const duration = Math.random() * 5 + 7; // 7-ден 12 секундқа дейін ақырын түседі
+                petal.style.animationDuration = duration + 's';
+                
+                document.body.appendChild(petal);
+
+                // Түсіп біткен соң гүлді өшіріп отырамыз
+                setTimeout(() => {
+                    petal.remove();
+                }, duration * 1000);
+            }, 600); // Жапырақшалардың жиілігі (өте сирек әрі нәзік болуы үшін)
+        }
+    </script>
+</body>
+</html>
